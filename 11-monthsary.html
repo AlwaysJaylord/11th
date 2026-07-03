@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>11 Months of Us, Babe 🌿💜</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --deep-plum:#2b1331;
+    --emerald:#0f3d2e;
+    --emerald-2:#1f6e4f;
+    --lavender:#c9a6ff;
+    --lavender-soft:#e6d9ff;
+    --vibrant-purple:#8a4fdb;
+    --gold:#f0d9a8;
+    --glass-bg:rgba(255,255,255,0.08);
+    --glass-border:rgba(255,255,255,0.25);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Quicksand', sans-serif;
+    background:linear-gradient(160deg, var(--deep-plum) 0%, var(--emerald) 45%, #3a1d52 75%, var(--vibrant-purple) 100%);
+    background-attachment:fixed;
+    color:#f3ecff;
+    overflow-x:hidden;
+    position:relative;
+  }
+  h1,h2,h3,.display-font{
+    font-family:'Playfair Display', serif;
+  }
+  .script{
+    font-family:'Cormorant Garamond', serif;
+  }
+
+  /* ---------- Background layers ---------- */
+  #heartsCanvas, #kissCanvas{
+    position:fixed;
+    top:0; left:0;
+    width:100%; height:100%;
+    pointer-events:none;
+    z-index:2;
+  }
+  #kissCanvas{ z-index:9999; }
+
+  .bg-glow{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(138,79,219,0.35), transparent 40%),
+      radial-gradient(circle at 80% 30%, rgba(31,110,79,0.4), transparent 45%),
+      radial-gradient(circle at 50% 90%, rgba(201,166,255,0.25), transparent 50%);
+    animation:bgPulse 12s ease-in-out infinite alternate;
+  }
+  @keyframes bgPulse{
+    0%{ opacity:0.7; }
+    100%{ opacity:1; }
+  }
+
+  section{
+    position:relative;
+    z-index:3;
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:2rem 1rem;
+  }
+  .hero-inner{
+    max-width:720px;
+  }
+  .eyebrow{
+    letter-spacing:0.35em;
+    text-transform:uppercase;
+    font-size:0.75rem;
+    color:var(--lavender-soft);
+    opacity:0.85;
+  }
+  .glow-text{
+    text-shadow:0 0 18px rgba(201,166,255,0.6), 0 0 40px rgba(138,79,219,0.4);
+    animation:glowPulse 3.5s ease-in-out infinite;
+  }
+  @keyframes glowPulse{
+    0%,100%{ text-shadow:0 0 18px rgba(201,166,255,0.6), 0 0 40px rgba(138,79,219,0.4); }
+    50%{ text-shadow:0 0 28px rgba(201,166,255,0.9), 0 0 60px rgba(138,79,219,0.7); }
+  }
+  .open-btn{
+    border:none;
+    padding:1rem 2.5rem;
+    font-family:'Quicksand', sans-serif;
+    font-weight:700;
+    font-size:1.05rem;
+    border-radius:50px;
+    color:#1b0f24;
+    background:linear-gradient(120deg, var(--gold), var(--lavender));
+    box-shadow:0 8px 30px rgba(138,79,219,0.5);
+    transition:transform .25s ease, box-shadow .25s ease;
+    letter-spacing:0.03em;
+  }
+  .open-btn:hover{
+    transform:translateY(-3px) scale(1.03);
+    box-shadow:0 12px 40px rgba(240,217,168,0.6);
+  }
+  .hero-sub{
+    color:var(--lavender-soft);
+    opacity:0.9;
+  }
+  .music-btn{
+    border:1px solid var(--glass-border);
+    background:rgba(255,255,255,0.08);
+    color:var(--lavender-soft);
+    padding:0.5rem 1.2rem;
+    border-radius:50px;
+    font-family:'Quicksand', sans-serif;
+    font-size:0.85rem;
+    font-weight:600;
+    backdrop-filter:blur(6px);
+    transition:opacity .8s ease, transform .8s ease;
+  }
+  .music-btn:hover{
+    background:rgba(255,255,255,0.15);
+  }
+  .music-btn.fading{
+    opacity:0;
+    transform:translateY(-8px) scale(0.9);
+    pointer-events:none;
+  }
+  .now-playing-tag{
+    position:fixed;
+    top:16px;
+    right:16px;
+    z-index:60;
+    font-size:0.75rem;
+    color:var(--lavender-soft);
+    background:rgba(255,255,255,0.08);
+    border:1px solid var(--glass-border);
+    padding:0.4rem 0.9rem;
+    border-radius:50px;
+    backdrop-filter:blur(6px);
+    opacity:0;
+    transition:opacity .8s ease;
+  }
+  .now-playing-tag.show{ opacity:1; }
+
+  .hidden-until-open{
+    opacity:0;
+    max-height:0;
+    overflow:hidden;
+    transition:opacity 1s ease;
+  }
+  .revealed{
+    opacity:1;
+    max-height:none;
+  }
+
+  /* ---------- Glass card ---------- */
+  .glass-card{
+    background:var(--glass-bg);
+    border:1px solid var(--glass-border);
+    border-radius:24px;
+    backdrop-filter:blur(16px);
+    -webkit-backdrop-filter:blur(16px);
+    box-shadow:0 8px 40px rgba(0,0,0,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+    padding:2.5rem;
+  }
+
+  @media (max-width:576px){
+    .glass-card{ padding:1.5rem; border-radius:18px; }
+  }
+
+  /* ---------- Section titles ---------- */
+  .section-title{
+    text-align:center;
+    margin-bottom:2.5rem;
+  }
+  .section-title .eyebrow{ display:block; margin-bottom:0.5rem; }
+  .divider-leaf{
+    width:60px; height:2px;
+    margin:1rem auto;
+    background:linear-gradient(90deg, transparent, var(--lavender), transparent);
+  }
+
+  /* ---------- Counter ---------- */
+  .counter-card{
+    text-align:center;
+  }
+  .counter-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1rem;
+    margin-top:1.5rem;
+  }
+  .counter-box{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:16px;
+    padding:1rem 0.5rem;
+  }
+  .counter-num{
+    font-family:'Playfair Display', serif;
+    font-size:2rem;
+    font-weight:700;
+    color:var(--gold);
+  }
+  .counter-label{
+    font-size:0.7rem;
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    color:var(--lavender-soft);
+  }
+  @media (max-width:480px){
+    .counter-num{ font-size:1.4rem; }
+    .counter-grid{ gap:0.5rem; }
+  }
+  .milestone-badge{
+    display:inline-block;
+    margin-top:1.75rem;
+    padding:0.6rem 1.5rem;
+    border-radius:50px;
+    background:linear-gradient(120deg, var(--emerald-2), var(--vibrant-purple));
+    font-weight:600;
+    letter-spacing:0.04em;
+    box-shadow:0 6px 20px rgba(138,79,219,0.4);
+  }
+
+  /* ---------- Reasons / scratch-ish cards ---------- */
+  .reason-card{
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.18);
+    border-radius:18px;
+    padding:1.5rem;
+    height:100%;
+    cursor:pointer;
+    position:relative;
+    overflow:hidden;
+    transition:transform .3s ease, box-shadow .3s ease;
+    min-height:150px;
+  }
+  .reason-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 10px 30px rgba(138,79,219,0.35);
+  }
+  .reason-cover{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg, var(--emerald-2), var(--vibrant-purple));
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:0.4rem;
+    transition:opacity .5s ease, transform .5s ease;
+    z-index:2;
+  }
+  .reason-cover.scratched{
+    opacity:0;
+    transform:scale(1.15);
+    pointer-events:none;
+  }
+  .reason-cover span{ font-size:1.8rem; }
+  .reason-text{
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.15rem;
+    font-style:italic;
+    display:flex;
+    align-items:center;
+    height:100%;
+    color:#fff;
+  }
+
+  /* ---------- Letter ---------- */
+  .letter-card p{
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.25rem;
+    line-height:1.9;
+  }
+  .letter-signoff{
+    text-align:right;
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    margin-top:1.5rem;
+    color:var(--gold);
+  }
+
+  /* ---------- Floating action button ---------- */
+  .fab-kiss{
+    position:fixed;
+    bottom:24px;
+    right:24px;
+    z-index:50;
+    width:64px;
+    height:64px;
+    border-radius:50%;
+    border:none;
+    background:linear-gradient(135deg, #ff8fb1, var(--vibrant-purple));
+    color:#fff;
+    font-size:1.6rem;
+    box-shadow:0 8px 25px rgba(255,143,177,0.5);
+    animation:fabPulse 2.2s ease-in-out infinite;
+  }
+  @keyframes fabPulse{
+    0%,100%{ transform:scale(1); }
+    50%{ transform:scale(1.08); }
+  }
+
+  footer{
+    text-align:center;
+    padding:3rem 1rem 4rem;
+    color:var(--lavender-soft);
+    opacity:0.75;
+    font-family:'Cormorant Garamond', serif;
+    font-size:1.1rem;
+  }
+
+  ::selection{
+    background:var(--vibrant-purple);
+    color:#fff;
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+<canvas id="heartsCanvas"></canvas>
+<canvas id="kissCanvas"></canvas>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">a little world, just for us</div>
+    <h1 class="display-1 glow-text" style="font-size:clamp(2.2rem,7vw,4rem);"><span id="heroMonthCount">10</span> Months<br>With You, Babe</h1>
+    <p class="hero-sub script fs-4 mb-4">Every month with you feels like its own quiet miracle.</p>
+    <button id="openBtn" class="open-btn">✨ Click to Open Our 11 Months of Love ✨</button>
+    <div class="mt-3">
+      <button id="musicBtn" class="music-btn">🎵 Play Our Song</button>
+    </div>
+  </div>
+</section>
+
+<div id="mainContent" class="hidden-until-open">
+
+  <!-- COUNTER -->
+  <section class="py-5 px-3">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">still counting, always will</span>
+        <h2>Our Time Together</h2>
+        <div class="divider-leaf"></div>
+      </div>
+      <div class="glass-card counter-card mx-auto" style="max-width:640px;">
+        <p class="script fs-5 mb-0">as of today, we've loved each other for</p>
+        <div class="counter-grid">
+          <div class="counter-box"><div class="counter-num" id="cMonths">11</div><div class="counter-label">Months</div></div>
+          <div class="counter-box"><div class="counter-num" id="cDays">00</div><div class="counter-label">Days</div></div>
+          <div class="counter-box"><div class="counter-num" id="cHours">00</div><div class="counter-label">Hours</div></div>
+          <div class="counter-box"><div class="counter-num" id="cMins">00</div><div class="counter-label">Minutes</div></div>
+        </div>
+        <div class="milestone-badge">🌿 Milestone Unlocked: <span id="badgeMonthCount">10</span> Months of Us 💜</div>
+        <p id="countdownLine" class="script fs-5 mt-3 mb-0" style="opacity:0.9;"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REASONS -->
+  <section class="py-5 px-3">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">tap to reveal</span>
+        <h2>Reasons Why I Love You</h2>
+        <div class="divider-leaf"></div>
+        <p class="script fs-5 opacity-75">scratch the cards, babe — one soft truth at a time</p>
+      </div>
+      <div class="row g-3" id="reasonsGrid">
+        <!-- injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section class="py-5 px-3">
+    <div class="container">
+      <div class="section-title">
+        <span class="eyebrow">from me, to you</span>
+        <h2>The Letter</h2>
+        <div class="divider-leaf"></div>
+      </div>
+      <div class="glass-card letter-card mx-auto" style="max-width:760px;">
+        <p>Babe, thank you — for loving me, for accepting me, on the days I shine and on the days I don't. You have seen every unfinished, imperfect part of me and chosen to stay anyway, not because I earned it, but because that is simply the size of your heart. I don't take that for granted. Not once, not ever.</p>
+        <p>And your trust — babe, I carry it so gently. Trust is not a small thing to hand someone; it is your heart, undressed and unguarded, placed in my hands. Every time you choose to believe in me, in us, I feel it like a quiet promise renewing itself. I will always try to be worthy of it.</p>
+        <p>Eleven months in, and I am so endlessly grateful to be sharing this one life with you. We're standing so close now to the things we've been quietly working toward — our version of success, still forming, still ours. Our circle has grown smaller, and life has grown heavier in places, the pressure louder some days than others. But babe, I would rather have this small, real world with you than a big empty one without you in it.</p>
+        <p>So let's keep going. Let's keep choosing each other on the ordinary days and the impossible ones. Whatever comes — the pressure, the doubts, the noise of the world outside — we face it together, side by side, hand in hand. Us against the world, always. Every consequence, every challenge, we'll conquer it, not because it will be easy, but because it will be us.</p>
+        <p>I love you so much, always, Babe. Today, at eleven months, and every month after this one.</p>
+        <div class="letter-signoff">— Jaylord 🌿💜</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Made with a whole heart, for my favorite person. happy 11th monthsary, babe. 🤍
+  </footer>
+
+</div>
+
+<button id="kissFab" class="fab-kiss" title="Shower of Kisses & Hugs">💋</button>
+<div id="nowPlayingTag" class="now-playing-tag">🎶 playing our song, babe</div>
+
+<!-- Replace the src below with your own song file or link -->
+<audio id="bgAudio" src="" loop preload="none"></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+/* ================= OPEN HERO ================= */
+const openBtn = document.getElementById('openBtn');
+const mainContent = document.getElementById('mainContent');
+let opened = false;
+
+openBtn.addEventListener('click', () => {
+  if(opened) return;
+  opened = true;
+  mainContent.classList.add('revealed');
+  burstHearts(60);
+  setTimeout(()=>{
+    mainContent.scrollIntoView({behavior:'smooth', block:'start'});
+  }, 400);
+  openBtn.textContent = "💜 Our Love, Unlocked 💜";
+  openBtn.disabled = true;
+});
+
+/* ================= FLOATING HEARTS BACKGROUND ================= */
+const heartsCanvas = document.getElementById('heartsCanvas');
+const hctx = heartsCanvas.getContext('2d');
+let hearts = [];
+
+function resizeCanvases(){
+  heartsCanvas.width = window.innerWidth;
+  heartsCanvas.height = window.innerHeight;
+  document.getElementById('kissCanvas').width = window.innerWidth;
+  document.getElementById('kissCanvas').height = window.innerHeight;
+}
+resizeCanvases();
+window.addEventListener('resize', resizeCanvases);
+
+function makeHeart(x,y,burst=false){
+  return {
+    x: x ?? Math.random()*heartsCanvas.width,
+    y: y ?? heartsCanvas.height + 20,
+    size: 10 + Math.random()*16,
+    speed: burst ? (2+Math.random()*4) : (0.4+Math.random()*0.8),
+    drift: (Math.random()-0.5)*1.2,
+    opacity: 0.35 + Math.random()*0.5,
+    hue: Math.random() > 0.5 ? 'purple' : 'green',
+    angle: Math.random()*Math.PI*2,
+    burst
+  };
+}
+
+for(let i=0;i<28;i++){
+  const h = makeHeart();
+  h.y = Math.random()*heartsCanvas.height;
+  hearts.push(h);
+}
+
+function drawHeart(ctx, x, y, size, color, opacity){
+  ctx.save();
+  ctx.globalAlpha = opacity;
+  ctx.translate(x,y);
+  ctx.beginPath();
+  const topCurveHeight = size*0.3;
+  ctx.moveTo(0, topCurveHeight);
+  ctx.bezierCurveTo(0, 0, -size/2, 0, -size/2, topCurveHeight);
+  ctx.bezierCurveTo(-size/2, size*0.6, 0, size*0.8, 0, size);
+  ctx.bezierCurveTo(0, size*0.8, size/2, size*0.6, size/2, topCurveHeight);
+  ctx.bezierCurveTo(size/2, 0, 0, 0, 0, topCurveHeight);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.shadowColor = color;
+  ctx.shadowBlur = 8;
+  ctx.fill();
+  ctx.restore();
+}
+
+function burstHearts(n){
+  for(let i=0;i<n;i++){
+    hearts.push(makeHeart(
+      heartsCanvas.width/2 + (Math.random()-0.5)*200,
+      heartsCanvas.height/2 + (Math.random()-0.5)*100,
+      true
+    ));
+  }
+}
+
+function animateHearts(){
+  hctx.clearRect(0,0,heartsCanvas.width,heartsCanvas.height);
+  hearts.forEach(h=>{
+    h.y -= h.speed;
+    h.x += h.drift;
+    if(h.burst){ h.opacity -= 0.006; }
+    const color = h.hue==='purple' ? `rgba(201,166,255,${h.opacity})` : `rgba(60,180,130,${h.opacity})`;
+    drawHeart(hctx, h.x, h.y, h.size, color, h.opacity);
+  });
+  hearts = hearts.filter(h => h.y > -40 && h.opacity > 0.02);
+  while(hearts.filter(h=>!h.burst).length < 26){
+    hearts.push(makeHeart());
+  }
+  requestAnimationFrame(animateHearts);
+}
+animateHearts();
+
+/* ================= KISS & HUG SHOWER ================= */
+const kissCanvas = document.getElementById('kissCanvas');
+const kctx = kissCanvas.getContext('2d');
+let particles = [];
+const emojis = ['💋','🤗','💜','🌿'];
+
+function spawnParticle(){
+  particles.push({
+    x: Math.random()*kissCanvas.width,
+    y: -30,
+    speed: 2+Math.random()*3,
+    size: 20+Math.random()*20,
+    rot: Math.random()*Math.PI*2,
+    rotSpeed: (Math.random()-0.5)*0.1,
+    emoji: emojis[Math.floor(Math.random()*emojis.length)],
+    life: 0
+  });
+}
+
+let showerActive = false;
+let showerFrames = 0;
+
+function animateKisses(){
+  kctx.clearRect(0,0,kissCanvas.width,kissCanvas.height);
+  if(showerActive && showerFrames < 90){
+    for(let i=0;i<3;i++) spawnParticle();
+    showerFrames++;
+    if(showerFrames >= 90) showerActive = false;
+  }
+  particles.forEach(p=>{
+    p.y += p.speed;
+    p.rot += p.rotSpeed;
+    kctx.save();
+    kctx.translate(p.x,p.y);
+    kctx.rotate(p.rot);
+    kctx.font = `${p.size}px serif`;
+    kctx.textAlign='center';
+    kctx.fillText(p.emoji,0,0);
+    kctx.restore();
+  });
+  particles = particles.filter(p => p.y < kissCanvas.height+40);
+  requestAnimationFrame(animateKisses);
+}
+animateKisses();
+
+document.getElementById('kissFab').addEventListener('click', ()=>{
+  showerActive = true;
+  showerFrames = 0;
+});
+
+/* ================= LIVE COUNTER ================= */
+// Your 11th monthsary lands on July 4, 2026. Relationship start = 11 months before that.
+const monthsaryDate = new Date('2026-07-04T00:00:00');
+const startDate = new Date(monthsaryDate);
+startDate.setMonth(startDate.getMonth() - 11);
+
+function updateCounter(){
+  const now = new Date();
+
+  let months = (now.getFullYear()-startDate.getFullYear())*12 + (now.getMonth()-startDate.getMonth());
+  let tempDate = new Date(startDate);
+  tempDate.setMonth(tempDate.getMonth()+months);
+  if(tempDate > now){ months--; tempDate.setMonth(tempDate.getMonth()-1); }
+
+  let remainderMs = now - tempDate;
+  const days = Math.floor(remainderMs/(1000*60*60*24));
+  const hours = Math.floor((remainderMs/(1000*60*60))%24);
+  const mins = Math.floor((remainderMs/(1000*60))%60);
+
+  document.getElementById('cMonths').textContent = months;
+  document.getElementById('cDays').textContent = String(days).padStart(2,'0');
+  document.getElementById('cHours').textContent = String(hours).padStart(2,'0');
+  document.getElementById('cMins').textContent = String(mins).padStart(2,'0');
+
+  const heroMonthEl = document.getElementById('heroMonthCount');
+  const badgeMonthEl = document.getElementById('badgeMonthCount');
+  if(heroMonthEl) heroMonthEl.textContent = months;
+  if(badgeMonthEl) badgeMonthEl.textContent = months;
+
+  // Countdown to the exact monthsary moment, if it hasn't happened yet
+  const countdownEl = document.getElementById('countdownLine');
+  if(countdownEl){
+    if(now < monthsaryDate){
+      const diff = monthsaryDate - now;
+      const d = Math.floor(diff/(1000*60*60*24));
+      const h = Math.floor((diff/(1000*60*60))%24);
+      const m = Math.floor((diff/(1000*60))%60);
+      let parts = [];
+      if(d>0) parts.push(`${d}d`);
+      parts.push(`${h}h`, `${m}m`);
+      countdownEl.textContent = `🌿 ${parts.join(' ')} until our 11th monthsary, babe 💜`;
+    } else {
+      countdownEl.textContent = `🎉 Happy 11th Monthsary, Babe! 🎉`;
+    }
+  }
+}
+updateCounter();
+setInterval(updateCounter, 1000);
+
+/* ================= MUSIC BUTTON ================= */
+const musicBtn = document.getElementById('musicBtn');
+const bgAudio = document.getElementById('bgAudio');
+const nowPlayingTag = document.getElementById('nowPlayingTag');
+
+musicBtn.addEventListener('click', ()=>{
+  if(bgAudio.src){
+    bgAudio.volume = 0.7;
+    bgAudio.play().catch(()=>{ /* autoplay restrictions, ignore */ });
+  }
+  musicBtn.classList.add('fading');
+  nowPlayingTag.classList.add('show');
+  setTimeout(()=>{ musicBtn.style.display = 'none'; }, 800);
+});
+
+/* ================= REASONS SCRATCH CARDS ================= */
+const reasons = [
+  "The way you love me even on my hardest, least lovable days.",
+  "How safe I feel telling you my truth, every time.",
+  "Your laugh — it's my favorite sound in this whole world.",
+  "The way you believe in my dreams like they're already real.",
+  "How you make ordinary days feel like something worth remembering.",
+  "The trust you give me — I never take it lightly.",
+  "You choose me, again and again, even when it's not easy.",
+  "With you, I've never once felt alone against the world."
+];
+
+const grid = document.getElementById('reasonsGrid');
+reasons.forEach((reason, i)=>{
+  const col = document.createElement('div');
+  col.className = 'col-6 col-md-3';
+  col.innerHTML = `
+    <div class="reason-card" data-index="${i}">
+      <div class="reason-cover">
+        <span>💚</span>
+        <small>Kiss mo ako </small>
+      </div>
+      <div class="reason-text">${reason}</div>
+    </div>
+  `;
+  grid.appendChild(col);
+});
+
+grid.addEventListener('click', (e)=>{
+  const card = e.target.closest('.reason-card');
+  if(!card) return;
+  const cover = card.querySelector('.reason-cover');
+  cover.classList.add('scratched');
+  burstHearts(10);
+});
+</script>
+</body>
+</html>
